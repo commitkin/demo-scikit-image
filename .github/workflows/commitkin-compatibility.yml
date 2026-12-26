@@ -53,7 +53,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Prepare Pillow build dependencies and scikit-image extensions
+      - name: Prepare the offline Pillow and scikit-image test image
         run: |
           docker build -f demo/Dockerfile --iidfile "$RUNNER_TEMP/image-id" .
           echo "COMMITKIN_PYTHON_IMAGE=$(cat "$RUNNER_TEMP/image-id")" >> "$GITHUB_ENV"
