@@ -1,0 +1,70 @@
+Commitkin production comparison | selected consumer Actions output
+https://github.com/commitkin/demo-pillow/pull/1/checks?check_run_id=160407132442
+Commitkin App 2043789 | check 160407132442 | regression / candidate_failed
+Run 01a2b026-622d-7a3e-98a2-02e1d7ac32ec | execution 01a2b026-6230-7c24-a91e-3643ccc3315b
+https://github.com/commitkin/demo-scikit-image/actions/runs/51883189574
+Producer commitkin/demo-pillow
+Base 3df91533636d9612e2fe817ba41fdf004dc87d3c (Pillow 6b0de449d0e23540f70a80cc0960bd2c43836dd7)
+Head 3b4e5827856d9b99431e80517ecd0d289b70d44b (Pillow 257bcce70bb6d791ac7d0f6c4d02806b5300669b)
+Tested merge deb1bf9afd215c5af2b52349cbcc184dc44a3232
+Consumer commitkin/demo-scikit-image at 1cc850bdeb8e84eb0f9ff419bb989fc50dc01410 (scikit-image 3f61816d6b81e6ab642a4793c7b43c1f02b676e0)
+Offline linux/amd64. The producer wheels replace Pillow 13.0.0 in a reconstructed hashed requirements.txt.
+python -m pytest tests/skimage2/io/test_pil.py::test_imread_index_png_with_alpha
+One attempt per side, no retries or skips. Build chatter and Actions timestamps omitted.
+
+  Created wheel for pillow: filename=pillow-13.1.0.dev0-cp312-cp312-linux_x86_64.whl size=648173 sha256=a4fe1ac787ba89168820697810ceb5828d9d57bcb7e233e0205795e32aa3a5b9
+      Successfully uninstalled pillow-13.0.0
+
+Base
+src/_skimage2/data/foo3x5x4indexed.png: OK
+3.12.16 (main, Dec 19 2026, 05:18:44) [GCC 12.2.0] x86_64 Pillow 13.1.0.dev0 /tmp/commitkin-venv/lib/python3.12/site-packages/PIL/__init__.py
+palette RGB metadata key True has_transparency_data True
+decoded shape (3, 5, 4)
+COMMITKIN_PACKAGE {"installed": "a4fe1ac787ba89168820697810ceb5828d9d57bcb7e233e0205795e32aa3a5b9", "artifact": "a4fe1ac787ba89168820697810ceb5828d9d57bcb7e233e0205795e32aa3a5b9", "dependencies": "69713a972a815180b7a814e9397b274c9883d66a3a7f5a35a474b111e4603560"}
+COMMITKIN_TEST_START
+collected 1 item
+tests/skimage2/io/test_pil.py .                                          [100%]
+Results (0.22s):
+         1 passed
+COMMITKIN_RESULTS {"passed": 1, "failures": []}
+  Created wheel for pillow: filename=pillow-13.1.0.dev0-cp312-cp312-linux_x86_64.whl size=648314 sha256=856d3c11bf40c04e2fa5ddea3b9afa3679f850fc380918de35c8bd43d730ab91
+      Successfully uninstalled pillow-13.0.0
+
+Tested merge
+src/_skimage2/data/foo3x5x4indexed.png: OK
+3.12.16 (main, Dec 19 2026, 05:18:44) [GCC 12.2.0] x86_64 Pillow 13.1.0.dev0 /tmp/commitkin-venv/lib/python3.12/site-packages/PIL/__init__.py
+palette RGBA metadata key False has_transparency_data True
+decoded shape (3, 5, 3)
+COMMITKIN_PACKAGE {"installed": "856d3c11bf40c04e2fa5ddea3b9afa3679f850fc380918de35c8bd43d730ab91", "artifact": "856d3c11bf40c04e2fa5ddea3b9afa3679f850fc380918de35c8bd43d730ab91", "dependencies": "69713a972a815180b7a814e9397b274c9883d66a3a7f5a35a474b111e4603560"}
+COMMITKIN_TEST_START
+collected 1 item
+tests/skimage2/io/test_pil.py F                                          [100%]
+tests/skimage2/io/test_pil.py:103 test_imread_index_png_with_alpha       [100%]
+E       AssertionError:
+E       Arrays are not equal
+E
+E       (shapes (3, 5, 3), (3, 5, 4) mismatch)
+E        ACTUAL: array([[[127,   0, 255],
+E               [127,   0, 255],
+E               [127,   0, 255],...
+E        DESIRED: array([[[127,   0, 255, 255],
+E               [127,   0, 255, 255],
+E               [127,   0, 255, 255],...
+tests/skimage2/io/test_pil.py:134: AssertionError
+FAILED tests/skimage2/io/test_pil.py::test_imread_index_png_with_alpha - AssertionError:
+(shapes (3, 5, 3), (3, 5, 4) mismatch)
+Results (0.25s):
+         1 failed
+COMMITKIN_RESULTS {"passed": 0, "failures": ["tests/skimage2/io/test_pil.py::test_imread_index_png_with_alpha call AssertionError: \nArrays are not equal\n\n(shapes (3, 5, 3), (3, 5, 4) mismatch)\n ACTUAL: array([[[127,   0, 255],\n        [127,   0, 255],\n        [127,   0, 255],...\n DESIRED: array([[[127,   0, 255, 255],\n        [127,   0, 255, 255],\n        [127,   0, 255, 255],..."]}
+
+Recorded failure fingerprint
+tests/skimage2/io/test_pil.py::test_imread_index_png_with_alpha call AssertionError:
+Arrays are not equal
+
+(shapes (3, 5, 3), (3, 5, 4) mismatch)
+ ACTUAL: array([[[127,   0, 255],
+        [127,   0, 255],
+        [127,   0, 255],...
+ DESIRED: array([[[127,   0, 255, 255],
+        [127,   0, 255, 255],
+        [127,   0, 255, 255],... [46deb04e570bf1792eb5876a7ae25929c84c2e4c43d67a8de296939273d4c9e8]
